@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -155,6 +157,27 @@ export function decorateMain(main) {
   decorateButtons(main);
 }
 
+let templateModule;
+
+/**
+ * Loads /templates/<name>/<name>.css and .js for pages with the template metadata.
+ * The boilerplate already adds the template name as a class on <body>.
+ */
+async function loadTemplate(main) {
+  const template = getMetadata('template');
+  if (!template) return;
+  const name = toClassName(template);
+  const base = `${window.hlx.codeBasePath}/templates/${name}/${name}`;
+  try {
+    const [, mod] = await Promise.all([loadCSS(`${base}.css`), import(`${base}.js`)]);
+    templateModule = mod;
+    if (mod.default) await mod.default(main);
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error(`Failed to load template ${name}`, e);
+  }
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -165,6 +188,7 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    await loadTemplate(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -194,6 +218,8 @@ async function loadLazy(doc) {
   if (hash && element) element.scrollIntoView();
 
   loadFooter(doc.querySelector('body > footer'));
+
+  if (templateModule?.loadLazy) templateModule.loadLazy(doc);
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

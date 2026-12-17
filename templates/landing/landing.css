@@ -1,0 +1,114 @@
+body.landing main > .section.split {
+  display: grid;
+  gap: 24px 48px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  padding-top: 32px;
+}
+
+body.landing main > .section.split > div {
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body.landing .section.split .default-content-wrapper {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--dark-color);
+}
+
+body.landing main .default-content-wrapper h2 {
+  margin: 0;
+  font-size: var(--heading-font-size-l);
+  line-height: 1.2;
+}
+
+body.landing main .default-content-wrapper.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+body.landing main .default-content-wrapper.section-head p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+}
+
+body.landing main .default-content-wrapper.section-head a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+body.landing .section.topics-band {
+  margin: 40px 0;
+  border-block: 1px solid var(--line-color);
+}
+
+@media (width >= 900px) {
+  body.landing main > .section.split-lead {
+    grid-template:
+      'lead head' auto
+      'lead list' 1fr / minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  body.landing .split-lead > .lead-story-wrapper {
+    grid-area: lead;
+  }
+
+  body.landing .split-lead > .default-content-wrapper {
+    grid-area: head;
+  }
+
+  body.landing .split-lead > .story-list-wrapper {
+    grid-area: list;
+  }
+
+  body.landing main > .section.split-reverse {
+    grid-template:
+      'head opinion' auto
+      'list opinion' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  body.landing .split-reverse > .default-content-wrapper {
+    grid-area: head;
+  }
+
+  body.landing .split-reverse > .story-list-wrapper {
+    grid-area: list;
+  }
+
+  body.landing .split-reverse > .lead-story-wrapper {
+    grid-area: opinion;
+  }
+
+  body.landing main > .section.dark {
+    margin: 0;
+    padding: 56px 0;
+    background-color: var(--dark-color);
+    color: var(--background-color);
+  }
+
+  body.landing main > .section.dark > div {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  @media (width >= 900px) {
+    body.landing main > .section.dark .newsletter {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+  }
+
+  body.landing main > .section:not(.split) .default-content-wrapper.section-head {
+  margin-bottom: 24px;
+}
+}
