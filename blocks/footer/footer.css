@@ -1,20 +1,116 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  margin-top: 64px;
+  border-top: 2px solid var(--dark-color);
+  background-color: var(--background-color);
+  font-size: var(--body-font-size-s);
 }
 
-footer .footer > div {
-  margin: auto;
+footer .footer-inner {
+  display: grid;
+  gap: 32px;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  margin-inline: auto;
+  padding: 40px 24px 32px;
 }
 
-footer .footer p {
+footer .footer-inner > div {
+  margin: 0;
+  padding: 0;
+}
+
+footer p {
   margin: 0;
 }
 
+footer .footer-wordmark {
+  margin-bottom: 12px;
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+footer .footer-wordmark .dot {
+  color: var(--accent-color);
+}
+
+footer .footer-brand p:not(.footer-wordmark) {
+  max-width: 32ch;
+  color: var(--text-muted);
+}
+
+footer .footer-links .default-content-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+footer .footer-col h2 {
+  margin: 0 0 8px;
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+}
+
+footer .footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer-legal {
+  padding-top: 24px;
+  border-top: 1px solid var(--line-color);
+  color: var(--text-muted);
+  font-size: var(--body-font-size-xs);
+}
+
+footer a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+footer .footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+footer .footer-legal a {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+footer a:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-inner {
+    grid-template:
+      'brand links' auto
+      'legal legal' auto / minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px 48px;
   }
+
+  footer .footer-brand {
+    grid-area: brand;
+  }
+
+  footer .footer-links {
+    grid-area: links;
+  }
+
+  footer .footer-legal {
+    grid-area: legal;
+  }
+
+  footer .footer-legal p {
+  padding-top: 24px;
+}
 }

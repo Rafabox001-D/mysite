@@ -1,0 +1,23 @@
+.quote blockquote {
+  margin: 0;
+  padding: 24px 32px;
+  background-color: var(--light-color);
+}
+
+.quote .quote-quotation {
+  margin: 0 0 12px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.quote .quote-attribution {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--body-font-size-xs);
+}
+
+.quote cite {
+  font-style: normal;
+}

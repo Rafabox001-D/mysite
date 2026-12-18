@@ -1,0 +1,46 @@
+.story-list .story-list-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-list .story-list-items li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.story-list .story-list-meta {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.story-list .story-list-headline {
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.story-list a.story-list-headline:hover {
+  text-decoration: underline;
+}
+
+.story-list.mostread .story-list-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.story-list.mostread .story-list-meta {
+  flex: 0 0 40px;
+  margin: 0;
+  color: var(--accent-color);
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}

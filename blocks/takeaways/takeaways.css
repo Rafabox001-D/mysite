@@ -1,0 +1,25 @@
+.takeaways {
+  padding: 24px 28px;
+  border: 2px solid var(--dark-color);
+  background-color: var(--background-color);
+}
+
+.takeaways .takeaways-title {
+  margin: 0 0 12px;
+  font-size: var(--heading-font-size-m);
+  line-height: 1.2;
+}
+
+.takeaways ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.takeaways li {
+  margin-bottom: 8px;
+  font-size: var(--body-font-size-s);
+}
+
+.takeaways li:last-child {
+  margin-bottom: 0;
+}
